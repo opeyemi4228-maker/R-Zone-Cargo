@@ -40,8 +40,8 @@ const HERO_IMG =
   "https://images.unsplash.com/photo-1494412685616-a5d310fbb07d?w=1600&q=80&auto=format&fit=crop";
 
 const TITLE =
-  "Cargo from UK to Nigeria 2026: Door to Door from £3/kg";
-const DESCRIPTION = "Send cargo from the UK to Nigeria from £3/kg. Door to door collection and delivery, air in 5 to 10 days, sea in 4 to 6 weeks, to every state.";
+  "Cargo from UK to Nigeria 2026: Air £5.80/kg, Sea £3/kg";
+const DESCRIPTION = "Send cargo from the UK to Nigeria: sea from £3/kg, air from £5.80/kg every Friday, door to door from £6/kg. Customs cleared, delivered to all 36 states.";
 
 export const metadata = {
   title: { absolute: freshYear(TITLE) },

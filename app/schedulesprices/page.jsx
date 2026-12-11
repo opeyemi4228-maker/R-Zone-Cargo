@@ -184,8 +184,8 @@ const INCLUDED_ALWAYS = [
 
 const FAQS_PRICING = [
  {
- q: "What is the last date to ship to Nigeria for Christmas 2026?",
- a: "The sea freight cut-offs for Christmas 2026 have passed (the final one was Friday 6 November). Air freight is still open: the last flight that delivers before Christmas Day leaves London Heathrow at 12pm on Friday 11 December and lands in Lagos on 18 December. Book the 4 December flight for a safety margin.",
+ q: "What is the last date to ship to Nigeria for Christmas?",
+ a: "For sea freight, the end of October; for air freight, 12pm on the second Friday of December, which lands in Lagos a week before Christmas. The Christmas 2026 cut-offs (6 November by sea, 11 December by air) have passed, so cargo booked now arrives around the New Year. For Christmas 2027: sea by Friday 29 October, air by 12pm Friday 10 December.",
  },
  {
  q: "How much does it cost to ship cargo from the UK to Nigeria?",
