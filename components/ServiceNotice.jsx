@@ -20,6 +20,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AlertTriangle, ChevronRight, Phone, MessageCircle, Mail } from "lucide-react";
+import { montserrat } from "../lib/fonts";
 
 const SHOW_UNTIL = "2027-01-11T00:00:00Z";
 
@@ -47,11 +48,11 @@ export function NoticeBar() {
  <button
  type="button"
  onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
- className="block h-14 w-full border-b border-[#F3C98B] bg-[#FFF4E5] text-[#6B3A00] transition-colors hover:bg-[#FFEBCF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B45309] lg:h-10"
+ className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] block h-14 w-full border-b border-[#991B1B] bg-[#B91C1C] text-white transition-colors hover:bg-[#991B1B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white lg:h-10`}
  aria-haspopup="dialog"
  >
  <span className="mx-auto flex h-full max-w-[1400px] items-center justify-center gap-2 px-4 text-center sm:px-8">
- <AlertTriangle size={16} className="flex-shrink-0 text-[#B45309]" aria-hidden="true" />
+ <AlertTriangle size={16} className="flex-shrink-0 text-white" aria-hidden="true" />
  <span className="line-clamp-2 text-[12.5px] font-semibold leading-[18px] lg:line-clamp-1 lg:text-[13px]">
  <span className="sm:hidden">
  <strong className="font-extrabold">Important:</strong> late-October sea container delayed to early January.
@@ -111,7 +112,7 @@ export function NoticeModal() {
 
  if (!active || !open) return null;
  return (
- <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" role="presentation">
+ <div className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] fixed inset-0 z-[80] flex items-center justify-center p-4`} role="presentation">
  <div className="absolute inset-0 bg-[#00112E]/60 backdrop-blur-[2px]" onClick={close} aria-hidden="true" />
  <div
  role="dialog"
@@ -120,11 +121,11 @@ export function NoticeModal() {
  aria-describedby="notice-modal-body"
  className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[520px] overflow-y-auto rounded-[24px] bg-white shadow-[0_40px_100px_-30px_rgba(0,17,46,0.6)]"
  >
- <div className="flex flex-col items-center border-b border-[#F3C98B] bg-[#FFF4E5] px-6 pb-5 pt-7 text-center">
- <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#B45309] text-white">
+ <div className="flex flex-col items-center border-b border-[#FECACA] border-t-[6px] border-t-[#B91C1C] bg-[#FEF2F2] px-6 pb-5 pt-7 text-center">
+ <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#DC2626] text-white shadow-[0_0_0_6px_rgba(220,38,38,0.15)]">
  <AlertTriangle size={22} aria-hidden="true" />
  </span>
- <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#B45309]">Important notice</p>
+ <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#B91C1C]">Important notice</p>
  <h2 id="notice-modal-title" className="mt-1 text-[20px] font-extrabold leading-snug tracking-[-0.02em] text-[#00112E] sm:text-[22px]">
  Delay to our late-October sea container
  </h2>
@@ -133,7 +134,7 @@ export function NoticeModal() {
  <div id="notice-modal-body" className="space-y-3.5 px-6 py-6 text-center text-[15px] leading-[1.7] text-[#1F2937] sm:px-8">
  <p>
  We are sorry to let you know that the sea container loaded at the <strong>end of October</strong> has
- been delayed by the shipping line. Delivery will now <strong>not take place until the first week of
+ been delayed by the shipping line. Delivery will now <strong className="text-[#B91C1C]">not take place until the first week of
  January 2027</strong>.
  </p>
  <p>
@@ -147,10 +148,10 @@ export function NoticeModal() {
 
  <div className="flex flex-col gap-2.5 px-6 pb-6 sm:px-8">
  <div className="grid grid-cols-2 gap-2.5">
- <a href="tel:+448007720864" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#000f89]/25 px-4 text-[14px] font-bold text-[#000f89] transition-colors hover:border-[#000f89]">
+ <a href="tel:+448007720864" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#B91C1C]/30 px-4 text-[14px] font-bold text-[#B91C1C] transition-colors hover:border-[#B91C1C] hover:bg-[#FEF2F2]">
  <Phone size={15} aria-hidden="true" /> Call us
  </a>
- <a href="https://wa.me/447915647119" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#000f89]/25 px-4 text-[14px] font-bold text-[#000f89] transition-colors hover:border-[#000f89]">
+ <a href="https://wa.me/447915647119" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#B91C1C]/30 px-4 text-[14px] font-bold text-[#B91C1C] transition-colors hover:border-[#B91C1C] hover:bg-[#FEF2F2]">
  <MessageCircle size={15} aria-hidden="true" /> WhatsApp
  </a>
  </div>
@@ -158,7 +159,7 @@ export function NoticeModal() {
  ref={closeRef}
  type="button"
  onClick={close}
- className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#000f89] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#0000CD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#000f89] focus-visible:ring-offset-2"
+ className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#B91C1C] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#991B1B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] focus-visible:ring-offset-2"
  >
  I understand
  </button>
@@ -180,15 +181,15 @@ export function NoticeDetails({ className = "" }) {
  <section
  id="service-notice"
  aria-labelledby="service-notice-heading"
- className={`scroll-mt-40 ${className}`}
+ className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] scroll-mt-40 ${className}`}
  >
- <div className="mx-auto max-w-[920px] overflow-hidden rounded-[20px] border border-[#F3C98B] bg-[#FFF9F0] shadow-[0_24px_50px_-30px_rgba(0,17,46,0.35)]">
- <div className="flex items-center gap-3 border-b border-[#F3C98B] bg-[#FFF4E5] px-5 py-4 sm:px-7">
- <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#B45309] text-white">
+ <div className="mx-auto max-w-[920px] overflow-hidden rounded-[20px] border border-[#FECACA] bg-[#FFF8F8] shadow-[0_24px_50px_-30px_rgba(0,17,46,0.35)]">
+ <div className="flex items-center gap-3 border-b border-[#FECACA] bg-[#FEF2F2] px-5 py-4 sm:px-7">
+ <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#B91C1C] text-white">
  <AlertTriangle size={17} aria-hidden="true" />
  </span>
  <div>
- <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#B45309]">Important notice</p>
+ <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#B91C1C]">Important notice</p>
  <h2 id="service-notice-heading" className="text-[17px] font-extrabold leading-snug tracking-[-0.02em] text-[#00112E] sm:text-[19px]">
  Delay to our late-October sea container
  </h2>
@@ -198,7 +199,7 @@ export function NoticeDetails({ className = "" }) {
  <div className="space-y-4 px-5 py-6 text-[15px] leading-[1.75] text-[#1F2937] sm:px-7">
  <p>
  We are sorry to let you know that the sea container loaded at the <strong>end of October</strong> has
- been delayed by the shipping line. Delivery will now <strong>not take place until the first week of
+ been delayed by the shipping line. Delivery will now <strong className="text-[#B91C1C]">not take place until the first week of
  January 2027</strong>.
  </p>
  <p>
@@ -207,17 +208,17 @@ export function NoticeDetails({ className = "" }) {
  inconvenience it causes you and your families.
  </p>
 
- <ul className="space-y-2 rounded-[14px] bg-white p-4 ring-1 ring-[#F3E2C7]">
+ <ul className="space-y-2 rounded-[14px] bg-white p-4 ring-1 ring-[#FDE2E2]">
  <li className="flex gap-2.5">
- <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />
+ <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B91C1C]" aria-hidden="true" />
  <span>This notice applies only to the <strong>sea container loaded at the end of October</strong>.</span>
  </li>
  <li className="flex gap-2.5">
- <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />
+ <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B91C1C]" aria-hidden="true" />
  <span>Delivery is now expected in the <strong>first week of January 2027</strong>.</span>
  </li>
  <li className="flex gap-2.5">
- <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />
+ <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B91C1C]" aria-hidden="true" />
  <span>If you have cargo on this container, please contact us with your booking reference for the latest update.</span>
  </li>
  </ul>
