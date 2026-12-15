@@ -3,19 +3,22 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Service notice: delay to the sea container loaded at the end of October 2026.
 //
-// Shown site-wide as a bar at the top of the fixed header (NoticeBar), with a
-// matching spacer under the header (NoticeSpacer) so no page content is
-// hidden, and in full on /track and /contact (NoticeDetails).
+// Shown site-wide as a centred bar at the top of the fixed header (NoticeBar)
+// with a matching spacer under the header (NoticeSpacer) so no page content is
+// hidden; as a centred pop-up (NoticeModal) once per visit on customer pages
+// and whenever the bar is tapped; and in full on /track and /contact
+// (NoticeDetails).
 //
 // The bar has a fixed height (h-14 on phones and tablets, h-10 from lg up) and
 // clamps its text, so the spacer always matches it exactly and nothing jumps.
 //
 // It hides itself after SHOW_UNTIL. Once the container has been delivered,
-// delete this notice (and its three usages) rather than leaving it to expire.
+// delete this notice (and its usages in Navbar, ConditionalShell, /track and
+// /contact) rather than leaving it to expire.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AlertTriangle, ChevronRight, Phone, MessageCircle, Mail } from "lucide-react";
 
 const SHOW_UNTIL = "2027-01-11T00:00:00Z";
@@ -29,18 +32,27 @@ function useNoticeActive() {
  return active;
 }
 
+const OPEN_EVENT = "rz-open-service-notice";
+const SEEN_KEY = "rz-notice-oct-2026-seen";
+
+// The pop-up opens by itself (once per visit) only on the pages existing
+// customers use. Blog posts are excluded: Google penalises pop-ups that cover
+// the page for visitors arriving from search. The bar opens it on any page.
+const AUTO_OPEN_PATHS = ["/", "/track", "/contact", "/quote", "/schedulesprices"];
+
 export function NoticeBar() {
  const active = useNoticeActive();
  if (!active) return null;
  return (
- <Link
- href="/track#service-notice"
- className="block h-14 border-b border-[#F3C98B] bg-[#FFF4E5] text-[#6B3A00] transition-colors hover:bg-[#FFEBCF] lg:h-10"
- aria-label="Important notice: the sea container loaded at the end of October has been delayed. Delivery is now expected in the first week of January. Read the full notice."
+ <button
+ type="button"
+ onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
+ className="block h-14 w-full border-b border-[#F3C98B] bg-[#FFF4E5] text-[#6B3A00] transition-colors hover:bg-[#FFEBCF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B45309] lg:h-10"
+ aria-haspopup="dialog"
  >
- <span className="mx-auto flex h-full max-w-[1400px] items-center gap-2.5 px-4 sm:px-8 xl:px-10">
+ <span className="mx-auto flex h-full max-w-[1400px] items-center justify-center gap-2 px-4 text-center sm:px-8">
  <AlertTriangle size={16} className="flex-shrink-0 text-[#B45309]" aria-hidden="true" />
- <span className="line-clamp-2 flex-1 text-[12.5px] font-semibold leading-[18px] lg:line-clamp-1 lg:text-[13px]">
+ <span className="line-clamp-2 text-[12.5px] font-semibold leading-[18px] lg:line-clamp-1 lg:text-[13px]">
  <span className="sm:hidden">
  <strong className="font-extrabold">Important:</strong> late-October sea container delayed to early January.
  </span>
@@ -59,7 +71,100 @@ export function NoticeBar() {
  <ChevronRight size={15} aria-hidden="true" />
  </span>
  </span>
- </Link>
+ </button>
+ );
+}
+
+export function NoticeModal() {
+ const active = useNoticeActive();
+ const pathname = usePathname();
+ const [open, setOpen] = useState(false);
+ const closeRef = useRef(null);
+
+ // Open automatically once per visit on customer pages; always on request.
+ useEffect(() => {
+ if (!active) return;
+ const onOpen = () => setOpen(true);
+ window.addEventListener(OPEN_EVENT, onOpen);
+ let timer;
+ let seen = false;
+ try { seen = sessionStorage.getItem(SEEN_KEY) === "1"; } catch {}
+ if (!seen && AUTO_OPEN_PATHS.includes(pathname)) timer = setTimeout(() => setOpen(true), 600);
+ return () => { window.removeEventListener(OPEN_EVENT, onOpen); clearTimeout(timer); };
+ }, [active, pathname]);
+
+ const close = useCallback(() => {
+ setOpen(false);
+ try { sessionStorage.setItem(SEEN_KEY, "1"); } catch {}
+ }, []);
+
+ // Escape closes; focus the main button; lock page scroll while open.
+ useEffect(() => {
+ if (!open) return;
+ const onKey = (e) => { if (e.key === "Escape") close(); };
+ document.addEventListener("keydown", onKey);
+ const prev = document.body.style.overflow;
+ document.body.style.overflow = "hidden";
+ closeRef.current?.focus();
+ return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+ }, [open, close]);
+
+ if (!active || !open) return null;
+ return (
+ <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" role="presentation">
+ <div className="absolute inset-0 bg-[#00112E]/60 backdrop-blur-[2px]" onClick={close} aria-hidden="true" />
+ <div
+ role="dialog"
+ aria-modal="true"
+ aria-labelledby="notice-modal-title"
+ aria-describedby="notice-modal-body"
+ className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[520px] overflow-y-auto rounded-[24px] bg-white shadow-[0_40px_100px_-30px_rgba(0,17,46,0.6)]"
+ >
+ <div className="flex flex-col items-center border-b border-[#F3C98B] bg-[#FFF4E5] px-6 pb-5 pt-7 text-center">
+ <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#B45309] text-white">
+ <AlertTriangle size={22} aria-hidden="true" />
+ </span>
+ <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#B45309]">Important notice</p>
+ <h2 id="notice-modal-title" className="mt-1 text-[20px] font-extrabold leading-snug tracking-[-0.02em] text-[#00112E] sm:text-[22px]">
+ Delay to our late-October sea container
+ </h2>
+ </div>
+
+ <div id="notice-modal-body" className="space-y-3.5 px-6 py-6 text-center text-[15px] leading-[1.7] text-[#1F2937] sm:px-8">
+ <p>
+ We are sorry to let you know that the sea container loaded at the <strong>end of October</strong> has
+ been delayed by the shipping line. Delivery will now <strong>not take place until the first week of
+ January 2027</strong>.
+ </p>
+ <p>
+ On behalf of the shipping line, we sincerely apologise for this disappointing news and for the
+ inconvenience it causes you and your families.
+ </p>
+ <p className="text-[14px] text-[#4B5563]">
+ If you have cargo on this container, contact us with your booking reference for the latest update.
+ </p>
+ </div>
+
+ <div className="flex flex-col gap-2.5 px-6 pb-6 sm:px-8">
+ <div className="grid grid-cols-2 gap-2.5">
+ <a href="tel:+448007720864" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#000f89]/25 px-4 text-[14px] font-bold text-[#000f89] transition-colors hover:border-[#000f89]">
+ <Phone size={15} aria-hidden="true" /> Call us
+ </a>
+ <a href="https://wa.me/447915647119" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#000f89]/25 px-4 text-[14px] font-bold text-[#000f89] transition-colors hover:border-[#000f89]">
+ <MessageCircle size={15} aria-hidden="true" /> WhatsApp
+ </a>
+ </div>
+ <button
+ ref={closeRef}
+ type="button"
+ onClick={close}
+ className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#000f89] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#0000CD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#000f89] focus-visible:ring-offset-2"
+ >
+ I understand
+ </button>
+ </div>
+ </div>
+ </div>
  );
 }
 

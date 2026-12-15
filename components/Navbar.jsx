@@ -14,7 +14,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { assets } from "@/assets/assets";
 import { montserrat } from "../lib/fonts";
-import { NoticeBar } from "./ServiceNotice";
+import { NoticeBar, NoticeModal } from "./ServiceNotice";
 
 // ─── Font ─────────────────────────────────────────────────────────────────────
 
@@ -666,6 +666,7 @@ export default function Navbar() {
  </header>
 
  <MobileMenu isOpen={mobileOpen} onClose={closeMobile} pathname={pathname} />
+ <NoticeModal />
  </>
  );
 }
