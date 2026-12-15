@@ -119,14 +119,14 @@ export function NoticeModal() {
  aria-modal="true"
  aria-labelledby="notice-modal-title"
  aria-describedby="notice-modal-body"
- className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[520px] overflow-y-auto rounded-[24px] bg-white shadow-[0_40px_100px_-30px_rgba(0,17,46,0.6)]"
+ className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[520px] overflow-y-auto rounded-none bg-white shadow-[0_40px_100px_-30px_rgba(0,17,46,0.6)]"
  >
- <div className="flex flex-col items-center border-b border-[#FECACA] border-t-[6px] border-t-[#B91C1C] bg-[#FEF2F2] px-6 pb-5 pt-7 text-center">
- <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#DC2626] text-white shadow-[0_0_0_6px_rgba(220,38,38,0.15)]">
+ <div className="flex flex-col items-center bg-[#B91C1C] px-6 pb-6 pt-7 text-center">
+ <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-none bg-white text-[#B91C1C]">
  <AlertTriangle size={22} aria-hidden="true" />
  </span>
- <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#B91C1C]">Important notice</p>
- <h2 id="notice-modal-title" className="mt-1 text-[20px] font-extrabold leading-snug tracking-[-0.02em] text-[#00112E] sm:text-[22px]">
+ <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-white/85">Important notice</p>
+ <h2 id="notice-modal-title" className="mt-1 text-[20px] font-extrabold leading-snug tracking-[-0.02em] text-white sm:text-[22px]">
  Delay to our late-October sea container
  </h2>
  </div>
@@ -148,10 +148,10 @@ export function NoticeModal() {
 
  <div className="flex flex-col gap-2.5 px-6 pb-6 sm:px-8">
  <div className="grid grid-cols-2 gap-2.5">
- <a href="tel:+448007720864" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#B91C1C]/30 px-4 text-[14px] font-bold text-[#B91C1C] transition-colors hover:border-[#B91C1C] hover:bg-[#FEF2F2]">
+ <a href="tel:+448007720864" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-none border border-[#B91C1C]/30 px-4 text-[14px] font-bold text-[#B91C1C] transition-colors hover:border-[#B91C1C] hover:bg-[#B91C1C] hover:text-white">
  <Phone size={15} aria-hidden="true" /> Call us
  </a>
- <a href="https://wa.me/447915647119" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#B91C1C]/30 px-4 text-[14px] font-bold text-[#B91C1C] transition-colors hover:border-[#B91C1C] hover:bg-[#FEF2F2]">
+ <a href="https://wa.me/447915647119" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-none border border-[#B91C1C]/30 px-4 text-[14px] font-bold text-[#B91C1C] transition-colors hover:border-[#B91C1C] hover:bg-[#B91C1C] hover:text-white">
  <MessageCircle size={15} aria-hidden="true" /> WhatsApp
  </a>
  </div>
@@ -159,7 +159,7 @@ export function NoticeModal() {
  ref={closeRef}
  type="button"
  onClick={close}
- className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#B91C1C] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#991B1B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] focus-visible:ring-offset-2"
+ className="inline-flex min-h-[48px] items-center justify-center rounded-none bg-[#B91C1C] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#991B1B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] focus-visible:ring-offset-2"
  >
  I understand
  </button>
@@ -183,14 +183,14 @@ export function NoticeDetails({ className = "" }) {
  aria-labelledby="service-notice-heading"
  className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] scroll-mt-40 ${className}`}
  >
- <div className="mx-auto max-w-[920px] overflow-hidden rounded-[20px] border border-[#FECACA] bg-[#FFF8F8] shadow-[0_24px_50px_-30px_rgba(0,17,46,0.35)]">
- <div className="flex items-center gap-3 border-b border-[#FECACA] bg-[#FEF2F2] px-5 py-4 sm:px-7">
- <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#B91C1C] text-white">
+ <div className="mx-auto max-w-[920px] overflow-hidden rounded-none border border-[#B91C1C] bg-white shadow-[0_24px_50px_-30px_rgba(0,17,46,0.35)]">
+ <div className="flex items-center gap-3 bg-[#B91C1C] px-5 py-4 sm:px-7">
+ <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-none bg-white text-[#B91C1C]">
  <AlertTriangle size={17} aria-hidden="true" />
  </span>
  <div>
- <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#B91C1C]">Important notice</p>
- <h2 id="service-notice-heading" className="text-[17px] font-extrabold leading-snug tracking-[-0.02em] text-[#00112E] sm:text-[19px]">
+ <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-white/85">Important notice</p>
+ <h2 id="service-notice-heading" className="text-[17px] font-extrabold leading-snug tracking-[-0.02em] text-white sm:text-[19px]">
  Delay to our late-October sea container
  </h2>
  </div>
@@ -208,17 +208,17 @@ export function NoticeDetails({ className = "" }) {
  inconvenience it causes you and your families.
  </p>
 
- <ul className="space-y-2 rounded-[14px] bg-white p-4 ring-1 ring-[#FDE2E2]">
+ <ul className="space-y-2 rounded-none border-l-4 border-[#B91C1C] bg-[#F9FAFB] p-4">
  <li className="flex gap-2.5">
- <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B91C1C]" aria-hidden="true" />
+ <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-none bg-[#B91C1C]" aria-hidden="true" />
  <span>This notice applies only to the <strong>sea container loaded at the end of October</strong>.</span>
  </li>
  <li className="flex gap-2.5">
- <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B91C1C]" aria-hidden="true" />
+ <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-none bg-[#B91C1C]" aria-hidden="true" />
  <span>Delivery is now expected in the <strong>first week of January 2027</strong>.</span>
  </li>
  <li className="flex gap-2.5">
- <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#B91C1C]" aria-hidden="true" />
+ <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-none bg-[#B91C1C]" aria-hidden="true" />
  <span>If you have cargo on this container, please contact us with your booking reference for the latest update.</span>
  </li>
  </ul>
@@ -229,7 +229,7 @@ export function NoticeDetails({ className = "" }) {
  <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
  <a
  href="tel:+448007720864"
- className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#000f89] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#0000CD]"
+ className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-none bg-[#B91C1C] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#991B1B]"
  >
  <Phone size={15} aria-hidden="true" /> Call +44 (0) 800 772 0864
  </a>
@@ -237,13 +237,13 @@ export function NoticeDetails({ className = "" }) {
  href="https://wa.me/447915647119"
  target="_blank"
  rel="noopener noreferrer"
- className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#000f89]/25 bg-white px-5 text-[14px] font-bold text-[#000f89] transition-colors hover:border-[#000f89]"
+ className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-none border border-[#B91C1C]/30 bg-white px-5 text-[14px] font-bold text-[#B91C1C] transition-colors hover:border-[#B91C1C]"
  >
  <MessageCircle size={15} aria-hidden="true" /> WhatsApp us
  </a>
  <a
  href="mailto:info@r-zoneenterprises.com"
- className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#000f89]/25 bg-white px-5 text-[14px] font-bold text-[#000f89] transition-colors hover:border-[#000f89]"
+ className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-none border border-[#B91C1C]/30 bg-white px-5 text-[14px] font-bold text-[#B91C1C] transition-colors hover:border-[#B91C1C]"
  >
  <Mail size={15} aria-hidden="true" /> Email us
  </a>
