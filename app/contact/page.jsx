@@ -4,6 +4,7 @@ import { useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { montserrat, outfit } from "../../lib/fonts";
+import { NoticeDetails } from "@/components/ServiceNotice";
 import {
  Phone, Mail, MapPin, Clock, ArrowRight,
  ChevronRight, CheckCircle, Send, User,
@@ -1403,6 +1404,9 @@ export default function ContactPageClient() {
 
  <div className={`${montserrat.variable} ${outfit.variable} font-[family-name:var(--font-montserrat)] w-full`}>
  <Hero />
+ <div className="bg-[#00112E] px-4 pb-12 pt-2 sm:px-8">
+ <NoticeDetails />
+ </div>
  <SocialProofBar />
  <ContactForm />
  <Offices />

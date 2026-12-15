@@ -16,6 +16,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { montserrat } from "../../lib/fonts";
+import { NoticeDetails } from "@/components/ServiceNotice";
 import {
  Search, Package, MapPin, Clock, CheckCircle,
  Circle, Truck, Plane, Ship, Warehouse,
@@ -589,6 +590,9 @@ export default function TrackPage() {
  </div>
  </div>
  </section>
+
+ {/* ══ SERVICE NOTICE ════════════════════════════════════════════════════ */}
+ <NoticeDetails className="px-4 pb-14 sm:px-8 md:pb-16" />
 
  {/* ══ FEATURES ══════════════════════════════════════════════════════════ */}
  <section ref={featuresRef} className="relative overflow-hidden border-t border-white/[0.06] py-16 md:py-20" aria-labelledby="features-heading">

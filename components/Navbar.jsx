@@ -14,6 +14,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { assets } from "@/assets/assets";
 import { montserrat } from "../lib/fonts";
+import { NoticeBar } from "./ServiceNotice";
 
 // ─── Font ─────────────────────────────────────────────────────────────────────
 
@@ -581,6 +582,9 @@ export default function Navbar() {
  itemScope
  itemType="https://schema.org/WPHeader"
  >
+ {/* Important service notice (see components/ServiceNotice.jsx) */}
+ <NoticeBar />
+
  {/* ── Utility strip (desktop): folds away once the reader scrolls ── */}
  <div
  className="hidden overflow-hidden bg-[#F3F6FF] lg:block"
