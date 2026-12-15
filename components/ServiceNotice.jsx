@@ -50,21 +50,22 @@ export function NoticeBar() {
  onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
  className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] block h-14 w-full border-b border-[#991B1B] bg-[#B91C1C] text-white transition-colors hover:bg-[#991B1B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white lg:h-10`}
  aria-haspopup="dialog"
+ aria-label="Important notice: shipments on invoice numbers 5321 to 5419, on the sea container loaded at the end of October, are delayed until the first week of January. Read the notice."
  >
  <span className="mx-auto flex h-full max-w-[1400px] items-center justify-center gap-2 px-4 text-center sm:px-8">
  <AlertTriangle size={16} className="flex-shrink-0 text-white" aria-hidden="true" />
  <span className="line-clamp-2 text-[12.5px] font-semibold leading-[18px] lg:line-clamp-1 lg:text-[13px]">
  <span className="sm:hidden">
- <strong className="font-extrabold">Important:</strong> late-October sea container delayed to early January.
+ <strong className="font-extrabold">Important:</strong> invoices 5321 to 5419 delayed to early January.
  </span>
  <span className="hidden sm:inline lg:hidden">
- <strong className="font-extrabold">Important:</strong> our late-October sea container is delayed until early January.
+ <strong className="font-extrabold">Important:</strong> invoices 5321 to 5419 (late-October sea container) are delayed until early January.
  </span>
  <span className="hidden lg:inline xl:hidden">
- <strong className="font-extrabold">Important notice:</strong> our late-October sea container is delayed. Delivery is now expected in the first week of January.
+ <strong className="font-extrabold">Important notice:</strong> invoices 5321 to 5419 on our late-October sea container are delayed until the first week of January.
  </span>
  <span className="hidden xl:inline">
- <strong className="font-extrabold">Important notice:</strong> the sea container loaded at the end of October has been delayed by the shipping line. Delivery is now expected in the first week of January.
+ <strong className="font-extrabold">Important notice:</strong> the late-October sea container (invoices 5321 to 5419) is delayed by the shipping line until the first week of January.
  </span>
  </span>
  <span className="flex flex-shrink-0 items-center gap-0.5 text-[12.5px] font-bold underline underline-offset-2 lg:text-[13px]">
@@ -141,8 +142,12 @@ export function NoticeModal() {
  On behalf of the shipping line, we sincerely apologise for this disappointing news and for the
  inconvenience it causes you and your families.
  </p>
+ <div className="border-2 border-[#B91C1C] bg-white px-4 py-3">
+ <p className="text-[12px] font-extrabold uppercase tracking-[0.1em] text-[#B91C1C]">Affected shipments</p>
+ <p className="mt-0.5 text-[18px] font-extrabold text-[#00112E]">Invoice numbers 5321 to 5419</p>
+ </div>
  <p className="text-[14px] text-[#4B5563]">
- If you have cargo on this container, contact us with your booking reference for the latest update.
+ If your invoice number is in this range, contact us and quote it for the latest update.
  </p>
  </div>
 
@@ -211,7 +216,7 @@ export function NoticeDetails({ className = "" }) {
  <ul className="space-y-2 rounded-none border-l-4 border-[#B91C1C] bg-[#F9FAFB] p-4">
  <li className="flex gap-2.5">
  <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-none bg-[#B91C1C]" aria-hidden="true" />
- <span>This notice applies only to the <strong>sea container loaded at the end of October</strong>.</span>
+ <span>This notice applies only to shipments on <strong>invoice numbers 5321 to 5419</strong>, on the sea container loaded at the end of October.</span>
  </li>
  <li className="flex gap-2.5">
  <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-none bg-[#B91C1C]" aria-hidden="true" />
@@ -219,7 +224,7 @@ export function NoticeDetails({ className = "" }) {
  </li>
  <li className="flex gap-2.5">
  <span className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-none bg-[#B91C1C]" aria-hidden="true" />
- <span>If you have cargo on this container, please contact us with your booking reference for the latest update.</span>
+ <span>If your invoice number is in this range, please contact us and quote it for the latest update.</span>
  </li>
  </ul>
 
