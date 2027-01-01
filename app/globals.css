@@ -713,14 +713,3 @@ html {
     font-size: 16px !important;
   }
 }
-
-/* New Year greeting confetti (components/NewYearGreeting.jsx) */
-@keyframes rz-confetti {
-  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
-  10%  { opacity: 1; }
-  100% { transform: translateY(300px) rotate(540deg); opacity: 0; }
-}
-.rz-confetti { animation: rz-confetti 4.5s linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .rz-confetti { animation: none; opacity: 0.6; top: 30%; }
-}

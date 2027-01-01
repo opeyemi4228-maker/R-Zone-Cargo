@@ -15,6 +15,14 @@ import { AlertTriangle, ArrowRight, Plane, Ship, Sparkles, Users } from "lucide-
 import { montserrat } from "../lib/fonts";
 import { DELAY_NOTICE, NEW_YEAR_GREETING, AUTO_OPEN_PATHS, isWithin } from "../lib/notices";
 
+// Colours and the confetti animation are set inline / in a local <style>, so
+// the greeting looks right even when a dev server has not reloaded its CSS.
+const RED = "#B91C1C";
+const CONFETTI_CSS = `
+@keyframes rz-confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(300px) rotate(540deg); opacity: 0; } }
+.rz-confetti { animation: rz-confetti 4.5s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .rz-confetti { animation: none; opacity: 0.6; top: 30%; } }`;
+
 // Fixed positions, so server and client render the same confetti.
 const CONFETTI = [
  { l: 6, d: 0, s: 7, c: "#4D4DFF" }, { l: 14, d: 1.6, s: 5, c: "#FFFFFF" },
@@ -79,7 +87,8 @@ export default function NewYearGreeting() {
  className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto bg-white shadow-[0_40px_100px_-30px_rgba(0,17,46,0.7)]"
  >
  {/* Celebration header */}
- <div className="relative overflow-hidden bg-[linear-gradient(135deg,#00112E_0%,#000f89_70%,#0000CD_100%)] px-6 pb-8 pt-9 text-center text-white">
+ <div className="relative overflow-hidden px-6 pb-8 pt-9 text-center text-white" style={{ background: "linear-gradient(135deg,#00112E 0%,#000f89 70%,#0000CD 100%)" }}>
+ <style>{CONFETTI_CSS}</style>
  <div className="pointer-events-none absolute inset-0" aria-hidden="true">
  {CONFETTI.map((p, i) => (
  <span
@@ -124,12 +133,12 @@ export default function NewYearGreeting() {
  </div>
 
  {delayOn && (
- <div className="mx-6 mt-4 flex items-start gap-3 border-l-4 border-[#B91C1C] bg-[#F9FAFB] px-4 py-3 text-left sm:mx-8">
- <AlertTriangle size={17} className="mt-0.5 flex-shrink-0 text-[#B91C1C]" aria-hidden="true" />
+ <div className="mx-6 mt-4 flex items-start gap-3 bg-[#F9FAFB] px-4 py-3 text-left sm:mx-8" style={{ borderLeft: `4px solid ${RED}` }}>
+ <AlertTriangle size={17} className="mt-0.5 flex-shrink-0" style={{ color: RED }} aria-hidden="true" />
  <p className="text-[13.5px] leading-[1.6] text-[#1F2937]">
- <strong className="text-[#B91C1C]">Important:</strong> shipments on invoices 5321 to 5419 (late-October
+ <strong style={{ color: RED }}>Important:</strong> shipments on invoices 5321 to 5419 (late-October
  sea container) are due for delivery in the first week of January.{" "}
- <button type="button" onClick={openDelayNotice} className="font-bold text-[#B91C1C] underline underline-offset-2">
+ <button type="button" onClick={openDelayNotice} className="font-bold underline underline-offset-2" style={{ color: RED }}>
  Read the notice
  </button>
  </p>

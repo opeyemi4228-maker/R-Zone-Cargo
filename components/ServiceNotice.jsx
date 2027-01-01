@@ -46,8 +46,9 @@ export function NoticeBar() {
  <button
  type="button"
  onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
- className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] block h-14 w-full border-b border-[#991B1B] bg-[#B91C1C] text-white transition-colors hover:bg-[#991B1B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white lg:h-10`}
+ className={`${montserrat.variable} font-[family-name:var(--font-montserrat)] block h-14 w-full border-b border-[#991B1B] bg-[#B91C1C] text-white transition-[filter] hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white lg:h-10`}
  aria-haspopup="dialog"
+ style={{ backgroundColor: "#B91C1C", color: "#FFFFFF" }}
  aria-label="Important notice: shipments on invoice numbers 5321 to 5419, on the sea container loaded at the end of October, are delayed until the first week of January. Read the notice."
  >
  <span className="mx-auto flex h-full max-w-[1400px] items-center justify-center gap-2 px-4 text-center sm:px-8">
