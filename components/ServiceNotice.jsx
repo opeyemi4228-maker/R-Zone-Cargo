@@ -21,8 +21,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AlertTriangle, ChevronRight, Phone, MessageCircle, Mail } from "lucide-react";
 import { montserrat } from "../lib/fonts";
+import { DELAY_NOTICE, NEW_YEAR_GREETING, AUTO_OPEN_PATHS, isWithin } from "../lib/notices";
 
-const SHOW_UNTIL = "2027-01-11T00:00:00Z";
+const SHOW_UNTIL = DELAY_NOTICE.until;
 
 function useNoticeActive() {
  // Renders on the server and on first paint, then hides after the end date.
@@ -33,13 +34,10 @@ function useNoticeActive() {
  return active;
 }
 
-const OPEN_EVENT = "rz-open-service-notice";
-const SEEN_KEY = "rz-notice-oct-2026-seen";
+const OPEN_EVENT = DELAY_NOTICE.openEvent;
+const SEEN_KEY = DELAY_NOTICE.seenKey;
 
-// The pop-up opens by itself (once per visit) only on the pages existing
-// customers use. Blog posts are excluded: Google penalises pop-ups that cover
-// the page for visitors arriving from search. The bar opens it on any page.
-const AUTO_OPEN_PATHS = ["/", "/track", "/contact", "/quote", "/schedulesprices"];
+// Auto-open pages live in lib/notices.js (blog posts excluded for SEO).
 
 export function NoticeBar() {
  const active = useNoticeActive();
@@ -91,7 +89,9 @@ export function NoticeModal() {
  let timer;
  let seen = false;
  try { seen = sessionStorage.getItem(SEEN_KEY) === "1"; } catch {}
- if (!seen && AUTO_OPEN_PATHS.includes(pathname)) timer = setTimeout(() => setOpen(true), 600);
+ // While the New Year greeting runs, it is the pop-up that opens by itself.
+ const greetingOn = isWithin(NEW_YEAR_GREETING.from, NEW_YEAR_GREETING.until);
+ if (!seen && !greetingOn && AUTO_OPEN_PATHS.includes(pathname)) timer = setTimeout(() => setOpen(true), 600);
  return () => { window.removeEventListener(OPEN_EVENT, onOpen); clearTimeout(timer); };
  }, [active, pathname]);
 
