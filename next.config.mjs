@@ -1,3 +1,5 @@
+const isDev = process.env.NODE_ENV === "development";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
  // Cache robots.txt and sitemap.xml at the CDN edge so search-engine crawlers
@@ -12,6 +14,9 @@ const nextConfig = {
  };
  // Content-hashed build assets never change for a given hash → cache
  // them forever. These are the chunks the HTML references.
+ // Not in `next dev`: Turbopack rewrites dev chunks under the same file
+ // name, so the browser would keep running old code against fresh server
+ // HTML (hydration mismatches, edits and styles that never show up).
  const immutableAsset = {
  key: "Cache-Control",
  value: "public, max-age=31536000, immutable",
@@ -46,7 +51,7 @@ const nextConfig = {
  ...privatePages.map((source) => ({ source, headers: noindex })),
  { source: "/robots.txt", headers: [crawlerCache] },
  { source: "/sitemap.xml", headers: [crawlerCache] },
- { source: "/_next/static/:path*", headers: [immutableAsset] },
+ ...(isDev ? [] : [{ source: "/_next/static/:path*", headers: [immutableAsset] }]),
  // Page documents only: skip _next internals, /api, /admin, and any
  // path with a file extension (static files keep their own caching).
  { source: "/((?!_next/|api/|admin|.*\\.).*)", headers: [htmlCache] },
